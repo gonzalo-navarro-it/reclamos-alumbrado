@@ -1,5 +1,7 @@
 # Sistema de Reclamos de Alumbrado (SRA)
 
+![Pantalla de inicio de sesión, con el modo demostración](docs/capturas/01_login.png)
+
 Sistema web para la oficina municipal que recibe los reclamos de los vecinos por focos de alumbrado público rotos.
 
 Cada foco tiene su número y cubre un tramo de una calle (por ejemplo, Mitre del 450 al 499). Cuando un vecino reclama, el sistema busca qué foco corresponde a la dirección que da. Si ese foco ya tiene un reclamo abierto, el vecino se suma al ticket existente y no se abre uno nuevo. Así, mantenimiento ve un solo ticket por foco, y los que más vecinos reclamaron aparecen primero.
@@ -15,6 +17,8 @@ Cada foco tiene su número y cubre un tramo de una calle (por ejemplo, Mitre del
 | **Administrador** | Puede hacer todo lo anterior y además: gestionar usuarios (crear, cambiar contraseñas, dar de baja y reactivar), agregar calles y focos, corregir reclamos mal cargados (cada corrección queda en un historial con el motivo) y ver estadísticas. |
 
 El sistema registra quién hizo cada cosa: quién cargó el reclamo, quién lo tomó, quién lo resolvió y quién lo corrigió.
+
+![Pantalla de mantenimiento: tickets abiertos ordenados por prioridad](docs/capturas/04_mantenimiento.png)
 
 ## Tecnologías
 
