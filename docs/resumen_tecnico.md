@@ -68,7 +68,7 @@ reclamos_prueba/
 | `sesion.php` | Inicia la sesión y define la tabla de permisos por pantalla. Incluye `requerirLogin()`, que en cada página vuelve a comprobar en la base que el usuario siga activo, y `requerirPermiso()`. |
 | `funciones.php` | Funciones compartidas: colores de estado, formato de fechas, tipos de trabajo, búsqueda del foco de una dirección (`buscarFoco()`) y validaciones de dirección y de vecino. |
 | `header.php` | Encabezado común: menú armado según el rol, nombre del usuario y botón para cerrar sesión. |
-| `footer.php` | Pie común con la autoría: Grupo A (Gonzalo Navarro, Valentín Vergara y Axel Casco), desarrollo de Gonzalo Navarro. |
+| `footer.php` | Pie común: el nombre del sistema y la autoría, "Desarrollo: Gonzalo Navarro · 2026 · Proyecto académico de demostración". |
 | `.htaccess` | Bloquea el acceso directo desde el navegador (`Require all denied`). Lo mismo hacen los de `sql/` y `docs/`. |
 
 ### Estilos, scripts SQL y documentación
