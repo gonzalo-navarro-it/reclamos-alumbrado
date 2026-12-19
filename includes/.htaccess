@@ -1,0 +1,2 @@
+# Bloquea el acceso desde el navegador a esta carpeta (solo la usa el sistema por dentro)
+Require all denied

@@ -1,0 +1,1053 @@
+/* =====================================================================
+   estilos.css
+   Hoja de estilos única para todo el sistema.
+   Diseño: azul actual, fondo claro, bordes redondeados suaves y sombras
+   sutiles. No usa librerías ni fuentes externas (funciona sin internet).
+   ===================================================================== */
+
+/* ---------- Variables (colores y medidas se cambian en un solo lugar) ---------- */
+:root {
+    /* Azul principal */
+    --color-principal: #2563eb;
+    --color-principal-oscuro: #1d4ed8;
+    --color-principal-claro: #eff4ff;      /* fondos suaves: menú activo, íconos */
+    --color-principal-borde: #c7d7fe;
+
+    /* Neutros */
+    --color-fondo: #f5f7fb;                /* fondo general, gris azulado muy claro */
+    --color-blanco: #ffffff;
+    --color-texto: #0f172a;                /* casi negro, más legible que el negro puro */
+    --color-texto-suave: #64748b;
+    --color-borde: #e2e8f0;
+    --color-borde-campo: #cbd5e1;
+
+    /* Estados: color fuerte (barras) + fondo suave y texto oscuro (etiquetas) */
+    --color-pendiente: #dc2626;
+    --color-pendiente-fondo: #fef2f2;
+    --color-pendiente-texto: #b91c1c;
+    --color-en-proceso: #f59e0b;
+    --color-en-proceso-fondo: #fffbeb;
+    --color-en-proceso-texto: #b45309;
+    --color-resuelto: #16a34a;
+    --color-resuelto-fondo: #f0fdf4;
+    --color-resuelto-texto: #15803d;
+
+    /* Forma */
+    --radio: 14px;                         /* tarjetas */
+    --radio-chico: 10px;                   /* botones y campos */
+    --sombra: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.06);
+    --sombra-alta: 0 2px 4px rgba(15, 23, 42, 0.05), 0 12px 32px rgba(15, 23, 42, 0.10);
+    --anillo-foco: 0 0 0 4px rgba(37, 99, 235, 0.18);   /* aro azul al enfocar un campo */
+
+    /* Tipografía moderna del sistema operativo (Segoe UI Variable en Windows 11) */
+    --fuente: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system,
+              "Helvetica Neue", Roboto, Arial, sans-serif;
+}
+
+/* ---------- Base ---------- */
+* {
+    box-sizing: border-box;                /* el ancho incluye bordes y relleno */
+}
+
+body {
+    margin: 0;
+    font-family: var(--fuente);
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--color-texto);
+    background: var(--color-fondo);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;                /* para que el pie quede abajo */
+    -webkit-font-smoothing: antialiased;
+}
+
+main {
+    flex: 1;
+    width: 100%;
+    padding-top: 32px;
+    padding-bottom: 48px;
+}
+
+h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    color: var(--color-texto);
+    margin: 0 0 24px;
+}
+
+h2 {
+    font-size: 1.15rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    margin: 0 0 14px;
+}
+
+h3 {
+    font-size: 1rem;
+    font-weight: 650;
+    margin: 28px 0 12px;
+}
+
+a {
+    color: var(--color-principal);
+}
+
+a:hover {
+    color: var(--color-principal-oscuro);
+}
+
+/* Ancho máximo del contenido, centrado */
+.contenedor {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+/* Íconos SVG (ver icono() en includes/funciones.php) */
+.icono {
+    width: 1.25em;
+    height: 1.25em;
+    flex-shrink: 0;
+}
+
+/* ---------- Barra superior ---------- */
+.barra-superior {
+    background: var(--color-blanco);
+    border-bottom: 1px solid var(--color-borde);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    position: sticky;                      /* queda fija arriba al bajar */
+    top: 0;
+    z-index: 10;
+}
+
+.barra-contenido {
+    display: flex;
+    flex-wrap: wrap;                       /* en pantallas chicas el menú baja */
+    align-items: center;
+    gap: 10px 24px;
+    min-height: 68px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.marca {
+    color: var(--color-texto);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.marca:hover {
+    color: var(--color-texto);
+}
+
+/* Cuadradito azul con la lamparita */
+.marca-icono {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #3b82f6, var(--color-principal-oscuro));
+    color: var(--color-blanco);
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+}
+
+.marca-icono .icono {
+    width: 22px;
+    height: 22px;
+}
+
+.marca-textos {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.marca-titulo {
+    font-size: 1.02rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.marca-sub {
+    font-size: 0.8rem;
+    color: var(--color-texto-suave);
+}
+
+/* Menú: opciones en forma de "píldora" */
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    flex: 1;                               /* ocupa el espacio del medio */
+}
+
+.menu a {
+    color: var(--color-texto-suave);
+    text-decoration: none;
+    font-size: 0.93rem;
+    font-weight: 550;
+    white-space: nowrap;
+    padding: 8px 12px;
+    border-radius: 999px;
+    transition: background 0.15s, color 0.15s;
+}
+
+.menu a:hover {
+    color: var(--color-texto);
+    background: var(--color-fondo);
+}
+
+.menu a.activo {                           /* la pantalla en la que está el usuario */
+    color: var(--color-principal-oscuro);
+    background: var(--color-principal-claro);
+}
+
+/* Usuario que inició sesión y botón para cerrar sesión */
+.usuario-sesion {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.9rem;
+}
+
+.usuario-avatar {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--color-principal-claro);
+    color: var(--color-principal-oscuro);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.usuario-datos {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+}
+
+.usuario-rol {
+    font-size: 0.78rem;
+    color: var(--color-texto-suave);
+}
+
+.boton-salir {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-texto-suave);
+    text-decoration: none;
+    font-weight: 550;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-chico);
+    padding: 7px 12px;
+    transition: background 0.15s, color 0.15s;
+}
+
+.boton-salir:hover {
+    color: var(--color-pendiente-texto);
+    background: var(--color-pendiente-fondo);
+    border-color: #fecaca;
+}
+
+.boton-salir .icono {
+    width: 16px;
+    height: 16px;
+}
+
+/* ---------- Tarjeta (caja blanca para formularios y resultados) ---------- */
+.tarjeta {
+    background: var(--color-blanco);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    padding: 24px 28px;
+    margin-bottom: 24px;
+}
+
+/* ---------- Botones ---------- */
+.boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--color-principal);
+    color: var(--color-blanco);
+    border: 1px solid transparent;
+    border-radius: var(--radio-chico);
+    padding: 11px 20px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25);
+    transition: background 0.15s, box-shadow 0.15s, transform 0.05s;
+}
+
+.boton:hover {
+    background: var(--color-principal-oscuro);
+    color: var(--color-blanco);
+}
+
+.boton:active {
+    transform: translateY(1px);
+}
+
+.boton:focus-visible {
+    outline: none;
+    box-shadow: var(--anillo-foco);
+}
+
+/* Botón secundario (por ejemplo "Cancelar") */
+.boton-secundario {
+    background: var(--color-blanco);
+    color: var(--color-texto);
+    border-color: var(--color-borde-campo);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.boton-secundario:hover {
+    background: var(--color-fondo);
+    color: var(--color-texto);
+}
+
+/* Botón que ocupa todo el ancho (útil en celular) */
+.boton-ancho {
+    display: flex;
+    width: 100%;
+}
+
+/* Botones chicos para las acciones de cada fila de una tabla */
+.boton-chico {
+    padding: 7px 12px;
+    font-size: 0.85rem;
+}
+
+/* Botón rojo para acciones delicadas ("Dar de baja") */
+.boton-peligro {
+    background: var(--color-pendiente);
+    box-shadow: 0 1px 2px rgba(220, 38, 38, 0.25);
+}
+
+.boton-peligro:hover {
+    background: #b91c1c;
+}
+
+/* Botón verde para "Marcar Resuelto" */
+.boton-resolver {
+    background: var(--color-resuelto);
+    box-shadow: 0 1px 2px rgba(22, 163, 74, 0.25);
+}
+
+.boton-resolver:hover {
+    background: #15803d;
+}
+
+.acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+/* Botones de una celda de tabla (Usuarios): van uno al lado del otro.
+   La celda sigue siendo celda de tabla (si fuera flex, se cortaría la línea de la fila). */
+.acciones-fila {
+    white-space: nowrap;                   /* en celular la tabla se desliza en vez de apilar botones */
+}
+
+.acciones-fila > * {
+    display: inline-flex;
+    vertical-align: middle;
+    margin: 2px 6px 2px 0;
+}
+
+.acciones-fila form {
+    margin-top: 2px;
+}
+
+/* ---------- Formularios ---------- */
+.campo {
+    margin-bottom: 18px;
+}
+
+.campo label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 6px;
+}
+
+.campo input,
+.campo select,
+.demo select {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: 0.97rem;
+    color: var(--color-texto);
+    border: 1px solid var(--color-borde-campo);
+    border-radius: var(--radio-chico);
+    background: var(--color-blanco);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.campo input:hover,
+.campo select:hover {
+    border-color: #94a3b8;
+}
+
+.campo input:focus,
+.campo select:focus,
+.demo select:focus {
+    outline: none;
+    border-color: var(--color-principal);
+    box-shadow: var(--anillo-foco);
+}
+
+/* Varios campos en la misma fila (calle + altura, nombre + apellido) */
+.fila {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 18px;
+}
+
+.fila .campo {
+    flex: 1 1 200px;                       /* si no entra, pasa abajo */
+}
+
+/* Botón alineado con los campos de una fila (Focos: "Ver focos") */
+.fila .campo-boton {
+    flex: 0 0 auto;
+    align-self: flex-end;
+}
+
+/* Corregir reclamo: un recuadro por vecino */
+.vecino-corregir {
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-chico);
+    background: #fafbfd;
+    padding: 12px 18px 0;
+    margin: 0 0 16px;
+}
+
+.vecino-corregir legend {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-texto-suave);
+    padding: 0 6px;
+}
+
+/* ---------- Mensajes ---------- */
+.mensaje {
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    border: 1px solid;
+    border-left-width: 4px;
+}
+
+.mensaje-exito {
+    background: var(--color-resuelto-fondo);
+    border-color: #bbf7d0;
+    border-left-color: var(--color-resuelto);
+}
+
+.mensaje-aviso {
+    background: var(--color-en-proceso-fondo);
+    border-color: #fde68a;
+    border-left-color: var(--color-en-proceso);
+}
+
+.mensaje-error {
+    background: var(--color-pendiente-fondo);
+    border-color: #fecaca;
+    border-left-color: var(--color-pendiente);
+}
+
+.mensaje h2 {
+    font-size: 1.05rem;
+}
+
+.mensaje ul {
+    margin: 6px 0 0;
+    padding-left: 20px;
+}
+
+/* Número de ticket grande en el mensaje de éxito */
+.numero-ticket {
+    font-size: 1.5rem;
+    color: var(--color-principal);
+}
+
+/* ---------- Etiquetas de estado (el "chip" de color) ---------- */
+/* Fondo suave, texto oscuro y un puntito del color del estado */
+.estado {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 11px 3px 9px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: #475569;
+    background: #f1f5f9;
+}
+
+.estado::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.estado-pendiente {
+    color: var(--color-pendiente-texto);
+    background: var(--color-pendiente-fondo);
+    border-color: #fecaca;
+}
+
+.estado-en-proceso {
+    color: var(--color-en-proceso-texto);
+    background: var(--color-en-proceso-fondo);
+    border-color: #fde68a;
+}
+
+.estado-resuelto,
+.estado-activo {
+    color: var(--color-resuelto-texto);
+    background: var(--color-resuelto-fondo);
+    border-color: #bbf7d0;
+}
+
+.estado-inactivo {
+    color: #64748b;
+    background: #f1f5f9;
+    border-color: var(--color-borde);
+}
+
+/* ---------- Tablas ---------- */
+.tabla-contenedor {
+    overflow-x: auto;                      /* si la tabla no entra, se desliza de costado */
+    border: 1px solid var(--color-borde);
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--color-blanco);
+    font-size: 0.93rem;
+}
+
+th, td {
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--color-borde);
+    vertical-align: top;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+th {
+    background: #f8fafc;
+    color: var(--color-texto-suave);
+    font-size: 0.75rem;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+tbody tr:hover td {
+    background: #f8fafc;
+}
+
+/* Fila recién agregada (calle o foco): se resalta en la lista */
+.fila-nueva td,
+tbody tr.fila-nueva:hover td {
+    background: var(--color-resuelto-fondo);
+}
+
+/* Usuario dado de baja: la fila se ve más apagada */
+.fila-inactiva td {
+    color: var(--color-texto-suave);
+}
+
+.fila-total td {
+    font-weight: 700;
+    background: #f8fafc;
+    border-top: 1px solid var(--color-borde-campo);
+}
+
+/* Columna "Seguimiento" de Consultar estado: un paso por renglón */
+.seguimiento span {
+    display: block;
+    font-size: 0.86rem;
+}
+
+/* Texto chico debajo de un dato (foco, trabajo realizado...) */
+.detalle-trabajo {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--color-texto-suave);
+}
+
+.texto-suave {
+    color: var(--color-texto-suave);
+}
+
+/* ---------- Panel de administración ---------- */
+/* Camino de navegación: "Administración › Usuarios" */
+.miga {
+    margin: 0 0 6px;
+    font-size: 0.85rem;
+    color: var(--color-texto-suave);
+}
+
+.miga a {
+    text-decoration: none;
+    font-weight: 550;
+}
+
+.miga a:hover {
+    text-decoration: underline;
+}
+
+/* Estadísticas: números principales arriba */
+.resumen {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.resumen-dato {
+    background: var(--color-blanco);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    padding: 20px 22px;
+}
+
+.resumen-numero {
+    display: block;
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--color-texto);
+    line-height: 1.1;
+}
+
+.resumen-texto {
+    color: var(--color-texto-suave);
+    font-size: 0.88rem;
+}
+
+/* Estadísticas: barras horizontales hechas con CSS */
+.col-barra {
+    width: 45%;
+}
+
+.barra-fila {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.barra {
+    display: block;
+    height: 10px;
+    max-width: calc(100% - 40px);          /* deja lugar para el número */
+    border-radius: 999px;
+    background: var(--color-principal);
+}
+
+/* En "por estado" cada barra usa el color de su estado (siempre con su etiqueta al lado) */
+.barra-pendiente  { background: var(--color-pendiente); }
+.barra-en-proceso { background: var(--color-en-proceso); }
+.barra-resuelto   { background: var(--color-resuelto); }
+
+.barra-valor {
+    font-weight: 700;
+    color: var(--color-texto);             /* el número va en color de texto, no del color de la barra */
+}
+
+/* ---------- Pantalla de inicio y portada de Administración ---------- */
+.inicio {
+    text-align: center;
+    padding-top: 24px;
+}
+
+.inicio h1 {
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.inicio p {
+    color: var(--color-texto-suave);
+    margin: 0 0 36px;
+}
+
+.opciones-inicio {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* En Administración las tarjetas van alineadas a la izquierda, en grilla */
+.opciones-admin {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.opcion-inicio {
+    flex: 1 1 260px;
+    max-width: 340px;
+    background: var(--color-blanco);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    padding: 26px 24px;
+    text-decoration: none;
+    text-align: left;
+    color: var(--color-texto);
+    transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.opciones-admin .opcion-inicio {
+    max-width: none;
+}
+
+.opcion-inicio:hover {
+    color: var(--color-texto);
+    border-color: var(--color-principal-borde);
+    box-shadow: var(--sombra-alta);
+    transform: translateY(-2px);
+}
+
+.opcion-icono {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: var(--color-principal-claro);
+    color: var(--color-principal);
+    margin-bottom: 16px;
+}
+
+.opcion-icono .icono {
+    width: 24px;
+    height: 24px;
+}
+
+.opcion-titulo {
+    display: block;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--color-texto);
+    margin-bottom: 4px;
+}
+
+.opcion-detalle {
+    display: block;
+    font-size: 0.92rem;
+    color: var(--color-texto-suave);
+}
+
+/* ---------- Pantalla de consulta: tres formularios de búsqueda ---------- */
+/* En la computadora van uno al lado del otro (el de dirección más ancho) */
+.busquedas {
+    display: grid;
+    grid-template-columns: 1fr 1fr 2fr;
+    gap: 0 20px;
+}
+
+/* Los botones de búsqueda quedan alineados abajo aunque las tarjetas tengan distinto alto */
+.busquedas .tarjeta {
+    display: flex;
+    flex-direction: column;
+}
+
+.busquedas .acciones {
+    margin-top: auto;
+}
+
+/* En pantallas medianas: ticket y foco arriba, dirección abajo a todo el ancho */
+@media (max-width: 900px) {
+    .busquedas {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .busqueda-direccion {
+        grid-column: 1 / -1;
+    }
+}
+
+/* En pantallas angostas, uno debajo del otro */
+@media (max-width: 600px) {
+    .busquedas {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- Pantalla de mantenimiento: tarjetas de tickets ---------- */
+/* Grilla: tantas columnas como entren, cada tarjeta de al menos 290px */
+.lista-tickets {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 18px;
+}
+
+.ticket {
+    background: var(--color-blanco);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.15s;
+}
+
+.ticket:hover {
+    box-shadow: var(--sombra-alta);
+}
+
+.ticket-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.ticket-numero {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--color-principal);
+}
+
+.ticket-direccion {
+    font-size: 1.08rem;
+    font-weight: 650;
+    margin: 0 0 6px;
+}
+
+/* N° de foco debajo de la dirección */
+.ticket-foco {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--color-texto-suave);
+}
+
+.ticket-datos {
+    color: var(--color-texto-suave);
+    font-size: 0.9rem;
+    margin: 0 0 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--color-borde);
+    flex: 1;                               /* empuja el botón al fondo de la tarjeta */
+}
+
+.form-resolver .campo {
+    margin-bottom: 12px;
+}
+
+/* Campo de texto de "Otro": oculto hasta que se elige "Otro" en la lista.
+   :has() permite que el CSS "mire" qué opción está elegida, sin JavaScript. */
+.campo-otro {
+    display: none;
+}
+
+.form-resolver:has(option[value="Otro"]:checked) .campo-otro {
+    display: block;
+}
+
+/* ---------- Pantalla de login ---------- */
+/* Sin sesión: fondo azul en degradé y la tarjeta de ingreso centrada */
+.pagina-login {
+    background:
+        radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.12), transparent 40%),
+        linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 50%, #3b82f6 100%);
+}
+
+.pagina-login main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login {
+    width: 100%;
+    max-width: 420px;
+}
+
+.login-tarjeta {
+    background: var(--color-blanco);
+    border-radius: 20px;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.30);
+    padding: 40px 36px 32px;
+}
+
+.login-marca {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.login-icono {
+    display: inline-grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #3b82f6, var(--color-principal-oscuro));
+    color: var(--color-blanco);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+    margin-bottom: 16px;
+}
+
+.login-icono .icono {
+    width: 34px;
+    height: 34px;
+}
+
+.login-marca h1 {
+    font-size: 1.5rem;
+    margin: 0 0 4px;
+}
+
+.login-marca p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--color-texto-suave);
+}
+
+.login .mensaje {
+    font-size: 0.92rem;
+    margin-bottom: 20px;
+}
+
+/* Modo demostración: recuadro aparte con un selector "Entrar como" y su botón */
+.demo {
+    margin-top: 24px;
+    padding: 16px;
+    border: 1px dashed #fcd34d;
+    border-radius: 12px;
+    background: var(--color-en-proceso-fondo);
+}
+
+.demo label {
+    display: block;
+    font-size: 0.88rem;
+    color: #78350f;
+    margin-bottom: 8px;
+}
+
+.demo-fila {
+    display: flex;
+    gap: 8px;
+}
+
+.demo-fila select {
+    flex: 1;
+}
+
+.demo-fila .boton {
+    flex: 0 0 auto;
+}
+
+/* ---------- Pie de página ---------- */
+.pie {
+    border-top: 1px solid var(--color-borde);
+    color: var(--color-texto-suave);
+    font-size: 0.82rem;
+    padding: 18px 0;
+    text-align: center;
+}
+
+/* Línea de autoría, un poco más chica que el resto del pie */
+.pie-autor {
+    margin: 4px 0 0;
+    font-size: 0.76rem;
+    opacity: 0.85;
+}
+
+/* En el login el pie va sobre el fondo azul */
+.pagina-login .pie {
+    border-top: none;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+/* ---------- Ajustes para pantallas medianas ---------- */
+/* Si no entra todo en un renglón (el administrador tiene 5 opciones),
+   el menú pasa a su propia fila, debajo de la marca y el usuario */
+@media (max-width: 1240px) {
+    .menu {
+        order: 3;
+        flex-basis: 100%;
+    }
+
+    .usuario-sesion {
+        margin-left: auto;
+    }
+}
+
+/* ---------- Ajustes para celular ---------- */
+@media (max-width: 600px) {
+    .contenedor {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    main {
+        padding-top: 22px;
+    }
+
+    h1 {
+        font-size: 1.4rem;
+    }
+
+    .tarjeta {
+        padding: 18px;
+    }
+
+    /* Se esconden textos secundarios para que entre todo */
+    .marca-sub,
+    .usuario-datos,
+    .boton-salir span {
+        display: none;
+    }
+
+    /* En celular los botones de acción ocupan todo el ancho: más fáciles de tocar */
+    .acciones .boton {
+        width: 100%;
+    }
+
+    .login-tarjeta {
+        padding: 32px 22px 24px;
+    }
+}

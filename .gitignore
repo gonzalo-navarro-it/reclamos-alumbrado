@@ -1,0 +1,35 @@
+# Datos de conexión reales (contraseña de la base en un hosting).
+# Se arma copiando includes/config.ejemplo.php, que sí se sube.
+includes/config.php
+
+# Copias de la base con datos reales (exportaciones de phpMyAdmin, respaldos)
+*.sql.bak
+*.sql.gz
+*.sql.zip
+respaldos/
+backups/
+dump*.sql
+export*.sql
+
+# Variables de entorno y credenciales en general
+.env
+.env.*
+
+# Registros de errores
+*.log
+
+# Configuración de editores y herramientas locales
+.vscode/
+.idea/
+.claude/
+*.code-workspace
+
+# Archivos que crea el sistema operativo
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Archivos temporales
+*.tmp
+*.swp
+*~
